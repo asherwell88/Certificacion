@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wherex · Commercial Certification Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1F3C;--navy-mid:#1A3560;--navy-light:#2A4A7F;
+  --white:#FFFFFF;--off-white:#F5F7FB;--gray-50:#EEF1F7;--gray-100:#E2E8F2;
+  --gray-300:#C4CEDF;--gray-500:#7A8CA8;--gray-700:#3D4F6A;
+  --green:#17B26A;--green-dk:#0D8A50;--green-lt:#E6F9F1;
+  --orange:#F06A22;--orange-lt:#FEF0E7;
+  --blue:#2F7BDE;--blue-lt:#EBF4FF;
+  --yellow:#F5A623;--yellow-lt:#FFF8EC;
+  --purple:#6B4EDF;--purple-lt:#F0ECFF;
+  --red:#E53E3E;
+}
+html,body{height:100%;font-family:'Poppins',sans-serif;background:var(--navy);color:var(--gray-700);overflow:hidden;-webkit-font-smoothing:antialiased}
+#app{display:flex;flex-direction:column;height:100vh}
+
+/* NAV */
+nav{background:var(--navy);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:54px;flex-shrink:0;z-index:10}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-logo{height:30px}
+.nav-brand-name{font-size:14px;font-weight:700;color:white;letter-spacing:0.02em}
+.nav-brand-sub{font-size:10px;color:var(--gray-500);letter-spacing:0.06em;text-transform:uppercase;margin-top:1px}
+.nav-tabs{display:flex;gap:3px}
+.nav-tab{padding:5px 12px;border-radius:6px;font-size:11.5px;font-weight:500;color:var(--gray-500);cursor:pointer;border:none;background:transparent;transition:all .2s;letter-spacing:0.02em;font-family:'Poppins',sans-serif}
+.nav-tab:hover{color:white;background:rgba(255,255,255,0.07)}
+.nav-tab.active{color:white;background:rgba(255,255,255,0.12)}
+.nav-counter{font-size:11px;color:var(--gray-500);letter-spacing:0.04em}
+.nav-counter span{color:white;font-weight:600}
+
+/* SLIDES */
+#slides-wrapper{flex:1;overflow:hidden;position:relative}
+.slide{position:absolute;inset:0;background:var(--off-white);display:none;flex-direction:column;overflow-y:auto}
+.slide.active{display:flex}
+
+/* SLIDE HEADER */
+.slide-header{background:var(--navy);padding:24px 44px 22px;flex-shrink:0}
+.slide-eyebrow{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);margin-bottom:7px}
+.slide-title{font-size:24px;font-weight:800;color:white;line-height:1.18;max-width:720px;margin-bottom:6px}
+.slide-headline{font-size:13px;color:var(--gray-300);font-weight:300;max-width:660px;line-height:1.55}
+
+/* SLIDE BODY */
+.slide-body{flex:1;padding:22px 44px;display:flex;flex-direction:column;gap:16px}
+
+/* SPEAKER NOTE */
+.speaker-note{background:rgba(23,178,106,0.08);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:11px 16px;font-size:11.5px;color:var(--gray-500);flex-shrink:0;margin:0 44px 18px;line-height:1.6}
+.speaker-note strong{color:var(--green);font-weight:600;margin-right:5px}
+
+/* FOOTER */
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;gap:14px;padding:0 28px;height:52px;flex-shrink:0}
+.nav-btn{padding:7px 18px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:white;transition:all .2s;font-family:'Poppins',sans-serif}
+.nav-btn:hover:not(:disabled){background:rgba(255,255,255,0.13)}
+.nav-btn:disabled{opacity:.28;cursor:default}
+.nav-btn.primary{background:var(--green);border-color:var(--green)}
+.nav-btn.primary:hover:not(:disabled){background:var(--green-dk)}
+.progress-dots{display:flex;gap:5px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.18);cursor:pointer;transition:all .25s}
+.dot.active{background:var(--green);width:20px;border-radius:3px}
+
+/* DECISION CALLOUT */
+.decision-callout{background:var(--navy);border-radius:12px;padding:14px 18px;display:flex;align-items:flex-start;gap:13px;flex-shrink:0}
+.dc-icon{width:34px;height:34px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.dc-icon svg{width:17px;height:17px;fill:white}
+.dc-label{font-size:9.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:3px}
+.dc-text{font-size:12.5px;color:white;line-height:1.5;font-weight:300}
+
+/* ═══════════════════════════════════════
+   SLIDE 1 — SPIDER MAP
+═══════════════════════════════════════ */
+.spider-wrapper{display:flex;align-items:center;justify-content:center;gap:0;flex:1;min-height:0}
+.spider-svg-container{flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.spider-col{display:flex;flex-direction:column;gap:10px;flex:1}
+.spider-col.right{align-items:flex-start}
+.spider-col.left{align-items:flex-end;text-align:right}
+.spider-node{background:white;border:1px solid var(--gray-100);border-radius:12px;padding:11px 14px;max-width:180px;position:relative;transition:transform .2s}
+.spider-node:hover{transform:scale(1.03)}
+.spider-node-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;font-size:14px}
+.spider-node-title{font-size:11.5px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:3px}
+.spider-node-sub{font-size:10.5px;color:var(--gray-500);line-height:1.35}
+.sn-orange .spider-node-icon{background:var(--orange-lt)}
+.sn-green .spider-node-icon{background:var(--green-lt)}
+.spider-node-needed{background:var(--navy);border-color:var(--navy-mid)}
+.spider-node-needed .spider-node-title{color:var(--green)}
+.spider-node-needed .spider-node-sub{color:rgba(255,255,255,0.55)}
+.spider-node-needed .spider-node-icon{background:rgba(23,178,106,0.15)}
+.vs-center-ring{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100px;height:100px;border-radius:50%;background:var(--navy);border:3px solid var(--green);text-align:center;flex-shrink:0;margin:0 8px}
+.vs-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.vs-arrow{font-size:20px;color:var(--green);margin:2px 0}
+
+/* ═══════════════════════════════════════
+   SLIDE 2 — PROGRAM HUB
+═══════════════════════════════════════ */
+.hub-grid{display:grid;grid-template-columns:1fr 160px 1fr;grid-template-rows:1fr 1fr;gap:12px;flex:1;min-height:0;align-items:stretch}
+.hub-center-cell{grid-column:2;grid-row:1/3;display:flex;align-items:center;justify-content:center}
+.hub-center{background:var(--navy);border-radius:18px;padding:20px 14px;text-align:center;width:150px;border:2px solid var(--green)}
+.hub-center-logo{width:44px;height:44px;border-radius:10px;background:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.hub-center-logo svg{width:24px;height:24px;fill:white}
+.hub-center-name{font-size:11px;font-weight:800;color:white;line-height:1.25;margin-bottom:4px}
+.hub-center-sub{font-size:9px;color:var(--green);letter-spacing:.07em;text-transform:uppercase}
+.pillar{background:white;border:1px solid var(--gray-100);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+.pillar-header{display:flex;align-items:center;gap:8px}
+.pillar-icon-wrap{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.pillar-title{font-size:12px;font-weight:700;color:var(--navy)}
+.pillar-badge{font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:20px;white-space:nowrap}
+.pillar-items{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.pillar-tag{font-size:10px;color:var(--gray-700);background:var(--gray-50);border:1px solid var(--gray-100);border-radius:5px;padding:2px 7px}
+.pillar-media{display:flex;gap:6px;margin-top:4px;align-items:center;flex-wrap:wrap}
+.media-chip{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:500;padding:3px 8px;border-radius:6px;border:1px solid}
+.mc-youtube{background:#FFF0F0;border-color:#FFB3B3;color:#C00}
+.mc-book{background:#FFF8EC;border-color:#F5C97A;color:#7A5000}
+.mc-notion{background:#F3F3F3;border-color:#D0D0D0;color:#333}
+.mc-hub{background:var(--green-lt);border-color:var(--green);color:var(--green-dk)}
+.lovable-ref{background:var(--navy);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:13px;flex-shrink:0}
+.lc-badge{background:var(--green);color:white;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.lc-text{font-size:11.5px;color:rgba(255,255,255,0.8);line-height:1.45;flex:1}
+.lc-text strong{color:white}
+.lc-link{font-size:11px;color:var(--green);text-decoration:none;white-space:nowrap;font-weight:500}
+.lc-link:hover{text-decoration:underline}
+
+/* ═══════════════════════════════════════
+   SLIDE 3 — ESTRUCTURA
+═══════════════════════════════════════ */
+.blocks-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.block-card{background:white;border:1px solid var(--gray-100);border-radius:11px;padding:13px 12px;border-top:3px solid transparent}
+.bc-1{border-top-color:#3B82F6}.bc-2{border-top-color:#10B981}.bc-3{border-top-color:#F59E0B}.bc-4{border-top-color:#8B5CF6}.bc-5{border-top-color:var(--orange)}
+.block-title{font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:8px;line-height:1.3}
+.block-item{font-size:10.5px;color:var(--gray-500);padding:1.5px 0;line-height:1.4}
+.block-item::before{content:"· ";color:var(--gray-300)}
+
+/* JOURNEY VISUAL */
+.journey-visual{background:white;border:1px solid var(--gray-100);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:0;overflow:hidden;flex-shrink:0}
+.jstep{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding:0 4px}
+.jstep::after{content:"";position:absolute;right:-1px;top:18px;width:2px;height:32px;background:linear-gradient(to bottom,var(--green),var(--blue));opacity:.3}
+.jstep:last-child::after{display:none}
+.jstep-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-bottom:6px;flex-shrink:0}
+.jstep-label{font-size:10.5px;font-weight:700;color:var(--navy);letter-spacing:.03em;text-transform:uppercase}
+.jstep-sub{font-size:9.5px;color:var(--gray-500);margin-top:1px}
+.j1{background:var(--blue-lt);color:var(--blue)}.j2{background:var(--purple-lt);color:var(--purple)}
+.j3{background:var(--yellow-lt);color:var(--yellow)}.j4{background:var(--orange-lt);color:var(--orange)}
+.j5{background:var(--green-lt);color:var(--green-dk)}.j6{background:var(--green);color:white}
+
+/* ═══════════════════════════════════════
+   SLIDE 4 — RUTAS & CERTIFICACION
+═══════════════════════════════════════ */
+.roles-tabs{display:flex;gap:5px;flex-shrink:0}
+.role-tab{padding:6px 14px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid var(--gray-300);background:white;color:var(--gray-500);transition:all .2s;font-family:'Poppins',sans-serif}
+.role-tab:hover{border-color:var(--navy);color:var(--navy)}
+.role-tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.role-panel{display:none}
+.role-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.rpanel-left{display:flex;flex-direction:column;gap:10px}
+.rpanel-right{display:flex;flex-direction:column;gap:10px}
+
+.skills-card{background:white;border:1px solid var(--gray-100);border-radius:11px;padding:13px 14px}
+.skills-card-title{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin-bottom:8px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:4px}
+.skill-tag{font-size:10.5px;color:var(--gray-700);background:var(--gray-50);border:1px solid var(--gray-100);border-radius:5px;padding:3px 9px}
+
+.kpi-card{background:white;border:1px solid var(--gray-100);border-radius:11px;padding:13px 14px;flex:1}
+.kpi-card-title{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);margin-bottom:8px}
+.kpi-item{display:flex;align-items:flex-start;gap:7px;padding:3px 0;font-size:10.5px;color:var(--gray-700);line-height:1.4}
+.kpi-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);margin-top:4px;flex-shrink:0}
+
+.cert-card{background:var(--navy);border-radius:11px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.cert-title{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:2px}
+.cert-level{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08)}
+.cert-level-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.cl-basica{background:var(--blue-lt);color:var(--blue)}
+.cl-intermedia{background:var(--yellow-lt);color:#7A5000}
+.cl-avanzada{background:var(--green-lt);color:var(--green-dk)}
+.cert-level-text{font-size:10.5px;color:rgba(255,255,255,.7);line-height:1.35}
+.cert-rules{background:rgba(255,255,255,0.04);border-radius:8px;padding:8px 10px}
+.cert-rule{font-size:10px;color:rgba(255,255,255,.55);padding:2px 0;display:flex;gap:6px}
+.cert-rule::before{content:"→";color:var(--green);flex-shrink:0}
+
+/* ═══════════════════════════════════════
+   SLIDE 5 — IMPACTO
+═══════════════════════════════════════ */
+.impact-compare{display:grid;grid-template-columns:1fr 44px 1fr;gap:8px;align-items:center}
+.impact-col{background:white;border:1px solid var(--gray-100);border-radius:12px;padding:14px 16px}
+.impact-col-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--gray-100)}
+.impact-col-badge{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:4px}
+.icb-before{background:var(--orange-lt);color:var(--orange)}
+.icb-after{background:var(--green-lt);color:var(--green-dk)}
+.impact-col-title{font-size:12px;font-weight:700;color:var(--navy)}
+.impact-item{display:flex;align-items:flex-start;gap:7px;padding:4px 0;font-size:11.5px;color:var(--gray-700);line-height:1.4}
+.impact-item-dot{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.dot-orange{background:var(--orange)}
+.dot-green{background:var(--green)}
+.impact-vs{display:flex;align-items:center;justify-content:center}
+.vs-badge{width:36px;height:36px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--green)}
+
+.metrics-block{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.metrics-tabs-row{display:flex;gap:5px}
+.metric-tab{padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--gray-300);background:white;color:var(--gray-500);transition:all .2s;font-family:'Poppins',sans-serif}
+.metric-tab:hover{border-color:var(--navy);color:var(--navy)}
+.metric-tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.metric-panel{display:none}
+.metric-panel.active{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric-card{background:white;border:1px solid var(--gray-100);border-radius:10px;padding:11px 13px}
+.metric-label{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gray-500);margin-bottom:4px}
+.metric-value{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:2px}
+.metric-desc{font-size:10px;color:var(--gray-500)}
+
+.career-callout{background:var(--navy);border-radius:12px;padding:16px 20px;display:flex;align-items:flex-start;gap:14px;flex-shrink:0;border-left:3px solid var(--green)}
+.career-icon{width:36px;height:36px;border-radius:8px;background:rgba(23,178,106,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.career-icon svg{width:18px;height:18px;fill:var(--green)}
+.career-label{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:5px}
+.career-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.career-item{font-size:11.5px;color:rgba(255,255,255,.75);display:flex;gap:6px;line-height:1.4}
+.career-item::before{content:"▸";color:var(--green);flex-shrink:0}
+
+/* ═══════════════════════════════════════
+   SLIDE 6 — PLATAFORMA
+═══════════════════════════════════════ */
+.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}
+.platform-left{display:flex;flex-direction:column;gap:12px}
+.temario-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.temario-card{background:white;border:1px solid var(--gray-100);border-radius:10px;padding:11px 13px}
+.temario-num{font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gray-500);margin-bottom:3px}
+.temario-title{font-size:11px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:5px}
+.temario-chips{display:flex;flex-wrap:wrap;gap:3px}
+.temario-chip{font-size:9.5px;color:var(--gray-500);background:var(--gray-50);border:1px solid var(--gray-100);border-radius:4px;padding:1.5px 6px}
+
+.platform-right{display:flex;flex-direction:column;gap:12px}
+.lovable-frame{background:var(--navy);border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,0.1);flex:1;min-height:0;display:flex;flex-direction:column}
+.lovable-frame-topbar{background:rgba(255,255,255,0.06);padding:8px 14px;display:flex;align-items:center;gap:8px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,0.07)}
+.topbar-dots{display:flex;gap:4px}
+.topbar-dot{width:8px;height:8px;border-radius:50%}
+.td-red{background:#FF5F57}.td-yel{background:#FEBC2E}.td-grn{background:#28C840}
+.topbar-url{flex:1;background:rgba(255,255,255,0.08);border-radius:5px;padding:3px 10px;font-size:10px;color:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:space-between}
+.lovable-screen{flex:1;position:relative;overflow:hidden;min-height:200px;display:flex;flex-direction:column}
+.lovable-preview-img{width:100%;height:100%;object-fit:cover;object-position:top}
+.lovable-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,31,60,0.9) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;gap:8px}
+.lov-tag{display:inline-block;background:var(--green);color:white;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;width:fit-content}
+.lov-desc{font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.45}
+.lov-link{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--green);font-weight:600;text-decoration:none}
+.lov-link:hover{text-decoration:underline}
+.lov-link svg{width:12px;height:12px;fill:var(--green)}
+
+.material-types{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;flex-shrink:0}
+.mat-card{background:white;border:1px solid var(--gray-100);border-radius:9px;padding:10px 10px;text-align:center}
+.mat-icon{font-size:20px;margin-bottom:5px;display:block}
+.mat-label{font-size:9.5px;font-weight:700;color:var(--navy);line-height:1.3}
+.mat-count{font-size:9px;color:var(--gray-500);margin-top:1px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <!-- Wherex SVG Logo -->
+    <svg class="nav-logo" viewBox="0 0 120 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <!-- W mark -->
+        <polygon points="0,4 8,4 14,22 20,8 26,22 32,4 40,4 28,30 20,14 12,30" fill="#17B26A"/>
+        <!-- Wherex wordmark -->
+        <text x="46" y="24" font-family="Poppins,sans-serif" font-weight="700" font-size="16" fill="white" letter-spacing="0.5">wherex</text>
+      </g>
+    </svg>
+    <div>
+      <div class="nav-brand-sub">Commercial Certification</div>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="goTo(0)">Problema</button>
+    <button class="nav-tab" onclick="goTo(1)">Programa</button>
+    <button class="nav-tab" onclick="goTo(2)">Estructura</button>
+    <button class="nav-tab" onclick="goTo(3)">Rutas</button>
+    <button class="nav-tab" onclick="goTo(4)">Impacto</button>
+    <button class="nav-tab" onclick="goTo(5)">Plataforma</button>
+  </div>
+  <div class="nav-counter">Slide <span id="slide-num">1</span> de 6</div>
+</nav>
+
+<div id="slides-wrapper">
+
+<!-- ═══════════════════════════ SLIDE 1 ═══════════════════════════ -->
+<div class="slide active" id="slide-0">
+  <div class="slide-header">
+    <div class="slide-eyebrow">01 · Contexto estratégico</div>
+    <div class="slide-title">El problema no es de talento.<br>Es de sistema.</div>
+    <div class="slide-headline">Operamos con conocimiento disperso, coaching reactivo y performance que depende del individuo, no del proceso.</div>
+  </div>
+  <div class="slide-body">
+    <div class="spider-wrapper">
+      <!-- LEFT: Hoy -->
+      <div class="spider-col left">
+        <div class="spider-node sn-orange">
+          <div class="spider-node-icon">⚡</div>
+          <div class="spider-node-title">Conocimiento disperso</div>
+          <div class="spider-node-sub">Cada uno aprende diferente, no hay estándar</div>
+        </div>
+        <div class="spider-node sn-orange">
+          <div class="spider-node-icon">🎯</div>
+          <div class="spider-node-title">Discovery inconsistente</div>
+          <div class="spider-node-sub">Calidad varía por rep y por deal</div>
+        </div>
+        <div class="spider-node sn-orange">
+          <div class="spider-node-icon">🗂️</div>
+          <div class="spider-node-title">CRM sin disciplina</div>
+          <div class="spider-node-sub">Forecast poco confiable, pipeline inflado</div>
+        </div>
+        <div class="spider-node sn-orange">
+          <div class="spider-node-icon">🚀</div>
+          <div class="spider-node-title">Onboarding artesanal</div>
+          <div class="spider-node-sub">Cada entrada aprende sola</div>
+        </div>
+        <div class="spider-node sn-orange">
+          <div class="spider-node-icon">🤖</div>
+          <div class="spider-node-title">IA subutilizada</div>
+          <div class="spider-node-sub">No integrada al ciclo comercial</div>
+        </div>
+      </div>
+
+      <!-- CENTER SVG -->
+      <div class="spider-svg-container">
+        <svg width="160" height="380" viewBox="0 0 160 380" xmlns="http://www.w3.org/2000/svg">
+          <!-- Connector lines left -->
+          <line x1="80" y1="190" x2="10" y2="46" stroke="#F06A22" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="80" y1="190" x2="10" y2="118" stroke="#F06A22" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="80" y1="190" x2="10" y2="190" stroke="#F06A22" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="80" y1="190" x2="10" y2="262" stroke="#F06A22" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="80" y1="190" x2="10" y2="334" stroke="#F06A22" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <!-- Connector lines right -->
+          <line x1="80" y1="190" x2="150" y2="46" stroke="#17B26A" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="80" y1="190" x2="150" y2="118" stroke="#17B26A" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="80" y1="190" x2="150" y2="190" stroke="#17B26A" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="80" y1="190" x2="150" y2="262" stroke="#17B26A" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="80" y1="190" x2="150" y2="334" stroke="#17B26A" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <!-- Center circle -->
+          <circle cx="80" cy="190" r="52" fill="#0D1F3C" stroke="#17B26A" stroke-width="2.5"/>
+          <circle cx="80" cy="190" r="44" fill="none" stroke="rgba(23,178,106,0.2)" stroke-width="1"/>
+          <text x="80" y="180" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" font-weight="700" fill="#17B26A" letter-spacing="1">HOY</text>
+          <text x="80" y="194" text-anchor="middle" font-family="Poppins,sans-serif" font-size="20" font-weight="800" fill="white">→</text>
+          <text x="80" y="212" text-anchor="middle" font-family="Poppins,sans-serif" font-size="10" font-weight="700" fill="#17B26A" letter-spacing="1">SISTEMA</text>
+        </svg>
+      </div>
+
+      <!-- RIGHT: Necesitamos -->
+      <div class="spider-col right">
+        <div class="spider-node spider-node-needed">
+          <div class="spider-node-icon">✅</div>
+          <div class="spider-node-title">Estándar comercial común</div>
+          <div class="spider-node-sub">Base de conocimiento por rol certificada</div>
+        </div>
+        <div class="spider-node spider-node-needed">
+          <div class="spider-node-icon">🎓</div>
+          <div class="spider-node-title">Certificación medible</div>
+          <div class="spider-node-sub">Metodología evaluable con score mínimo</div>
+        </div>
+        <div class="spider-node spider-node-needed">
+          <div class="spider-node-icon">📊</div>
+          <div class="spider-node-title">CRM como fuente de verdad</div>
+          <div class="spider-node-sub">Forecast confiable, pipeline de calidad</div>
+        </div>
+        <div class="spider-node spider-node-needed">
+          <div class="spider-node-icon">⚙️</div>
+          <div class="spider-node-title">Ramp-up estructurado</div>
+          <div class="spider-node-sub">Proceso replicable para cada ingreso</div>
+        </div>
+        <div class="spider-node spider-node-needed">
+          <div class="spider-node-icon">💡</div>
+          <div class="spider-node-title">IA integrada al ciclo</div>
+          <div class="spider-node-sub">Research, prep, follow-up y coaching</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="decision-callout">
+      <div class="dc-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+      <div>
+        <div class="dc-label">Conversación que abre</div>
+        <div class="dc-text">Alinear que esta iniciativa es una palanca de performance comercial — no un proyecto de capacitación aislado, no de RRHH. Es una decisión de negocio.</div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-note"><strong>Nota:</strong> El objetivo no es crear un curso. Es instalar una forma común de operar que no dependa del talento individual sino de un sistema medible que puede escalar y mejorar.</div>
+</div>
+
+<!-- ═══════════════════════════ SLIDE 2 ═══════════════════════════ -->
+<div class="slide" id="slide-1">
+  <div class="slide-header">
+    <div class="slide-eyebrow">02 · La solución</div>
+    <div class="slide-title">Wherex Commercial<br>Certification Program</div>
+    <div class="slide-headline">Una academia comercial medible para aprender, practicar, certificar y mejorar — con una capa digital operativa ya en marcha.</div>
+  </div>
+  <div class="slide-body">
+    <div class="hub-grid">
+      <!-- PILAR 1: TL -->
+      <div class="pillar">
+        <div class="pillar-header">
+          <div class="pillar-icon-wrap" style="background:#EBF4FF">📚</div>
+          <div>
+            <div class="pillar-title">Base de Conocimiento</div>
+            <span class="pillar-badge" style="background:var(--blue-lt);color:var(--blue)">EmpowHerex · Sales Enablement</span>
+          </div>
+        </div>
+        <div class="pillar-items">
+          <span class="pillar-tag">Wherex & productos</span>
+          <span class="pillar-tag">ICP & buyer personas</span>
+          <span class="pillar-tag">Competencia</span>
+          <span class="pillar-tag">Casos de uso</span>
+        </div>
+        <div class="pillar-media">
+          <span class="media-chip mc-notion">📄 Notion</span>
+          <span class="media-chip mc-hub">🔗 EmpowHerex</span>
+          <span class="media-chip mc-notion">📁 Drive</span>
+        </div>
+      </div>
+
+      <!-- CENTER -->
+      <div class="hub-center-cell">
+        <div class="hub-center">
+          <div class="hub-center-logo">
+            <svg viewBox="0 0 24 24"><polygon points="2,4 10,4 14,16 18,6 22,6 14,22 10,10"/></svg>
+          </div>
+          <div class="hub-center-name">Revenue Training Hub</div>
+          <div class="hub-center-sub">Sistema operativo</div>
+        </div>
+      </div>
+
+      <!-- PILAR 2: TR -->
+      <div class="pillar">
+        <div class="pillar-header">
+          <div class="pillar-icon-wrap" style="background:#F0ECFF">🎯</div>
+          <div>
+            <div class="pillar-title">Entrenamiento Aplicado</div>
+            <span class="pillar-badge" style="background:var(--purple-lt);color:var(--purple)">Módulos por rol</span>
+          </div>
+        </div>
+        <div class="pillar-items">
+          <span class="pillar-tag">Actividades prácticas</span>
+          <span class="pillar-tag">Material interno</span>
+          <span class="pillar-tag">Lecturas curadas</span>
+        </div>
+        <div class="pillar-media">
+          <span class="media-chip mc-youtube">▶ YouTube</span>
+          <span class="media-chip mc-book">📖 Libros</span>
+          <span class="media-chip mc-hub">🔗 EmpowHerex</span>
+        </div>
+      </div>
+
+      <!-- PILAR 3: BL -->
+      <div class="pillar">
+        <div class="pillar-header">
+          <div class="pillar-icon-wrap" style="background:#FEF0E7">📊</div>
+          <div>
+            <div class="pillar-title">Evaluación y Certificación</div>
+            <span class="pillar-badge" style="background:var(--orange-lt);color:var(--orange)">Básica · Intermedia · Avanzada</span>
+          </div>
+        </div>
+        <div class="pillar-items">
+          <span class="pillar-tag">Quizzes evaluables</span>
+          <span class="pillar-tag">Scorecards</span>
+          <span class="pillar-tag">Score mínimo por nivel</span>
+        </div>
+        <div class="pillar-media">
+          <span class="media-chip mc-youtube">▶ Roleplays</span>
+          <span class="media-chip mc-hub">📋 Rúbricas</span>
+        </div>
+      </div>
+
+      <!-- PILAR 4: BR -->
+      <div class="pillar">
+        <div class="pillar-header">
+          <div class="pillar-icon-wrap" style="background:var(--green-lt)">👁️</div>
+          <div>
+            <div class="pillar-title">Manager Visibility</div>
+            <span class="pillar-badge" style="background:var(--green-lt);color:var(--green-dk)">Dashboard · Coaching</span>
+          </div>
+        </div>
+        <div class="pillar-items">
+          <span class="pillar-tag">Score por persona</span>
+          <span class="pillar-tag">Gaps individuales</span>
+          <span class="pillar-tag">Ranking evolución</span>
+        </div>
+        <div class="pillar-media">
+          <span class="media-chip mc-hub">📊 Live Dashboard</span>
+          <span class="media-chip mc-notion">📋 Planes coaching</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lovable-ref">
+      <span class="lc-badge">Piloto activo</span>
+      <div class="lc-text"><strong>Wherex Revenue Training Hub</strong> — Primera versión funcional ya disponible. Lovable será la capa visual y operativa; no es el entregable de hoy, es la prueba de que puede existir ahora.</div>
+      <a href="https://wherex-sdr-quest.lovable.app/" target="_blank" class="lc-link">wherex-sdr-quest.lovable.app ↗</a>
+    </div>
+  </div>
+  <div class="speaker-note"><strong>Nota:</strong> EmpowHerex y las herramientas de sales enablement son la capa viva donde vive el conocimiento actualizado — no es un repositorio estático, es un sistema que se actualiza con la operación.</div>
+</div>
+
+<!-- ═══════════════════════════ SLIDE 3 ═══════════════════════════ -->
+<div class="slide" id="slide-2">
+  <div class="slide-header">
+    <div class="slide-eyebrow">03 · Contenido del programa</div>
+    <div class="slide-title">5 capacidades. 14 módulos.<br>Un estándar Wherex.</div>
+    <div class="slide-headline">Conocimiento comercial organizado en capacidades críticas por rol, conectadas con ejecución y evaluación real.</div>
+  </div>
+  <div class="slide-body">
+    <div class="blocks-row">
+      <div class="block-card bc-1">
+        <div class="block-title">🌎 Wherex & Mercado</div>
+        <div class="block-item">Intro Wherex & modelo</div>
+        <div class="block-item">ICP & buyer persona</div>
+        <div class="block-item">Procure LATAM</div>
+        <div class="block-item">Procurement context</div>
+        <div class="block-item">Triggers de compra</div>
+      </div>
+      <div class="block-card bc-2">
+        <div class="block-title">⚡ Ejecución Comercial</div>
+        <div class="block-item">Metodología CVARS</div>
+        <div class="block-item">Discovery consultivo</div>
+        <div class="block-item">Demo & storyline</div>
+        <div class="block-item">Stakeholder mapping</div>
+        <div class="block-item">Propuestas & negociación</div>
+      </div>
+      <div class="block-card bc-3">
+        <div class="block-title">📊 Revenue Discipline</div>
+        <div class="block-item">CRM & funnel stages</div>
+        <div class="block-item">Forecast accuracy</div>
+        <div class="block-item">Deal inspection</div>
+        <div class="block-item">Pipeline quality</div>
+        <div class="block-item">KPIs por etapa</div>
+      </div>
+      <div class="block-card bc-4">
+        <div class="block-title">🏗️ Producto Wherex</div>
+        <div class="block-item">Sourcing & plataforma</div>
+        <div class="block-item">Marketplace & Pay</div>
+        <div class="block-item">Risk & funcionalidades</div>
+        <div class="block-item">Agentes de IA</div>
+        <div class="block-item">Integraciones & ERPs</div>
+      </div>
+      <div class="block-card bc-5">
+        <div class="block-title">💎 Valor & Productividad</div>
+        <div class="block-item">Matriz Kraljic</div>
+        <div class="block-item">ROI & build vs buy</div>
+        <div class="block-item">IA en ciclo comercial</div>
+        <div class="block-item">CS & expansión</div>
+        <div class="block-item">Mejora continua</div>
+      </div>
+    </div>
+
+    <!-- Journey visual -->
+    <div class="journey-visual">
+      <div class="jstep">
+        <div class="jstep-num j1">1</div>
+        <span class="jstep-label">Learn</span>
+        <span class="jstep-sub">Módulos + videos</span>
+      </div>
+      <div class="jstep">
+        <div class="jstep-num j2">2</div>
+        <span class="jstep-label">Practice</span>
+        <span class="jstep-sub">Actividades reales</span>
+      </div>
+      <div class="jstep">
+        <div class="jstep-num j3">3</div>
+        <span class="jstep-label">Evaluate</span>
+        <span class="jstep-sub">Quizzes + score</span>
+      </div>
+      <div class="jstep">
+        <div class="jstep-num j4">4</div>
+        <span class="jstep-label">Certify</span>
+        <span class="jstep-sub">Rúbrica por nivel</span>
+      </div>
+      <div class="jstep">
+        <div class="jstep-num j5">5</div>
+        <span class="jstep-label">Coach</span>
+        <span class="jstep-sub">Gaps → plan</span>
+      </div>
+      <div class="jstep">
+        <div class="jstep-num j6">6</div>
+        <span class="jstep-label">Improve</span>
+        <span class="jstep-sub">Recertificación</span>
+      </div>
+    </div>
+
+    <div class="decision-callout">
+      <div class="dc-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+      <div>
+        <div class="dc-label">Conversación que abre</div>
+        <div class="dc-text">¿Qué capacidades son críticas para elevar el estándar Wherex en la primera etapa? ¿Cuáles van después? Alinear prioridades antes de arrancar.</div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-note"><strong>Nota:</strong> El valor está en convertir conocimiento en comportamiento observable. No en completar módulos, sino en cambiar cómo el equipo opera en campo.</div>
+</div>
+
+<!-- ═══════════════════════════ SLIDE 4 ═══════════════════════════ -->
+<div class="slide" id="slide-3">
+  <div class="slide-header">
+    <div class="slide-eyebrow">04 · Rutas y certificación</div>
+    <div class="slide-title">Cada rol. Su ruta.<br>Su certificación.</div>
+    <div class="slide-headline">No es el mismo entrenamiento para todos. Cada perfil tiene una ruta específica, evaluable y conectada con su impacto en el negocio.</div>
+  </div>
+  <div class="slide-body">
+    <div class="roles-tabs">
+      <button class="role-tab active" onclick="switchRole('sdr',this)">SDR</button>
+      <button class="role-tab" onclick="switchRole('ae',this)">Account Executive</button>
+      <button class="role-tab" onclick="switchRole('cs',this)">CS / AM</button>
+      <button class="role-tab" onclick="switchRole('mgr',this)">Manager</button>
+    </div>
+
+    <!-- SDR -->
+    <div class="role-panel active" id="role-sdr">
+      <div class="rpanel-left">
+        <div class="skills-card">
+          <div class="skills-card-title">Competencias del rol</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Wherex basics</span><span class="skill-tag">ICP & segmentación</span>
+            <span class="skill-tag">Prospección activa</span><span class="skill-tag">Calificación BANT</span>
+            <span class="skill-tag">Objeciones iniciales</span><span class="skill-tag">CRM básico</span>
+            <span class="skill-tag">IA para research</span><span class="skill-tag">Comunicación escrita</span>
+            <span class="skill-tag">Emails & follow-ups</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-title">KPIs que mejoran con la certificación</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Tasa de conversión de leads a reuniones calificadas</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Calidad de oportunidades pasadas a AE</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Velocidad de ramp-up en nuevos ingresos</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>% de uso de CRM y documentación de actividad</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Score de ICP en cuentas prospectadas</div>
+        </div>
+      </div>
+      <div class="rpanel-right">
+        <div class="cert-card">
+          <div class="cert-title">🎓 Proceso de certificación</div>
+          <div class="cert-level">
+            <span class="cert-level-badge cl-basica">Básica</span>
+            <div class="cert-level-text">ICP + Calificación. Quiz ≥ 80% · 1 roleplay de discovery · Actividad CRM documentada</div>
+          </div>
+          <div class="cert-level">
+            <span class="cert-level-badge cl-intermedia">Intermedia</span>
+            <div class="cert-level-text">Prospección + Objeciones. Quiz ≥ 85% · 2 roleplays · Revisión de secuencia de outreach real</div>
+          </div>
+          <div class="cert-rules">
+            <div class="cert-rule">Recurrencia: recertificación básica semestral</div>
+            <div class="cert-rule">Si no califica: plan de mejora 30 días + nuevo intento</div>
+            <div class="cert-rule">2do intento fallido: sesión de coaching con manager + ruta remedial</div>
+            <div class="cert-rule">Módulos bloqueados hasta aprobar el anterior</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AE -->
+    <div class="role-panel" id="role-ae">
+      <div class="rpanel-left">
+        <div class="skills-card">
+          <div class="skills-card-title">Competencias del rol</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Discovery consultivo</span><span class="skill-tag">Stakeholder mapping</span>
+            <span class="skill-tag">Demo basada en dolores</span><span class="skill-tag">Matriz Kraljic</span>
+            <span class="skill-tag">Competencia & ERPs</span><span class="skill-tag">Business case & ROI</span>
+            <span class="skill-tag">Negociación avanzada</span><span class="skill-tag">CRM / Funnel / Forecast</span>
+            <span class="skill-tag">IA en ciclo comercial</span><span class="skill-tag">Multithreading</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-title">KPIs que mejoran con la certificación</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Conversión por etapa del funnel</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Forecast accuracy (commit vs close)</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Win rate y velocidad de ciclo</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Calidad de discovery (score por observación)</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Deal health score por oportunidad</div>
+        </div>
+      </div>
+      <div class="rpanel-right">
+        <div class="cert-card">
+          <div class="cert-title">🎓 Proceso de certificación</div>
+          <div class="cert-level">
+            <span class="cert-level-badge cl-basica">Básica</span>
+            <div class="cert-level-text">Wherex + ICP + Metodología. Quiz ≥ 80% · 1 roleplay de discovery · Deal documentado en CRM</div>
+          </div>
+          <div class="cert-level">
+            <span class="cert-level-badge cl-intermedia">Intermedia</span>
+            <div class="cert-level-text">Discovery + Demo + Stakeholders. Quiz ≥ 85% · 2 roleplays + observación de demo real</div>
+          </div>
+          <div class="cert-level">
+            <span class="cert-level-badge cl-avanzada">Avanzada</span>
+            <div class="cert-level-text">Forecast + Negociación + ROI. Quiz ≥ 88% · Deal review en vivo + business case presentado</div>
+          </div>
+          <div class="cert-rules">
+            <div class="cert-rule">Recurrencia: recertificación intermedia trimestral</div>
+            <div class="cert-rule">Si no califica: plan de mejora 21 días + intento 2</div>
+            <div class="cert-rule">2do fallo: revisión con Head of Sales + plan estructurado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CS -->
+    <div class="role-panel" id="role-cs">
+      <div class="rpanel-left">
+        <div class="skills-card">
+          <div class="skills-card-title">Competencias del rol</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Plataforma Wherex</span><span class="skill-tag">Handoff AE → CS</span>
+            <span class="skill-tag">Onboarding cliente</span><span class="skill-tag">QBRs ejecutivos</span>
+            <span class="skill-tag">Expansión & upsell</span><span class="skill-tag">Riesgos de churn</span>
+            <span class="skill-tag">Métricas de valor</span><span class="skill-tag">IA para análisis cuenta</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-title">KPIs que mejoran con la certificación</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>NRR (Net Revenue Retention)</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Tasa de adopción de plataforma por cuenta</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>GMV transado y crecimiento por cuenta</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Calidad de QBRs y follow-through</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Tiempo de respuesta y resolución</div>
+        </div>
+      </div>
+      <div class="rpanel-right">
+        <div class="cert-card">
+          <div class="cert-title">🎓 Proceso de certificación</div>
+          <div class="cert-level">
+            <span class="cert-level-badge cl-basica">Básica</span>
+            <div class="cert-level-text">Producto + Handoff. Quiz ≥ 80% · Demo de plataforma al cliente · Promesa comercial documentada</div>
+          </div>
+          <div class="cert-level">
+            <span class="cert-level-badge cl-intermedia">Intermedia</span>
+            <div class="cert-level-text">Adopción + QBR. Quiz ≥ 85% · QBR simulado + plan de expansión por cuenta</div>
+          </div>
+          <div class="cert-rules">
+            <div class="cert-rule">Recurrencia: recertificación básica semestral</div>
+            <div class="cert-rule">Si no califica: acompañamiento en QBR real + nuevo intento</div>
+            <div class="cert-rule">Módulos desbloqueados por etapa superada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manager -->
+    <div class="role-panel" id="role-mgr">
+      <div class="rpanel-left">
+        <div class="skills-card">
+          <div class="skills-card-title">Competencias del rol</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Deal inspection</span><span class="skill-tag">Coaching basado en datos</span>
+            <span class="skill-tag">CRM audit</span><span class="skill-tag">Forecast accuracy</span>
+            <span class="skill-tag">Dashboard de equipo</span><span class="skill-tag">Planes de mejora</span>
+            <span class="skill-tag">Certificación de equipo</span><span class="skill-tag">Pipeline quality</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-title">KPIs que mejoran con la certificación</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Forecast accuracy del equipo</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>% del equipo certificado por nivel</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Cierre de gaps detectados en dashboard</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Velocidad de ramp-up de nuevos ingresos</div>
+          <div class="kpi-item"><div class="kpi-dot"></div>Calidad de pipeline por rep</div>
+        </div>
+      </div>
+      <div class="rpanel-right">
+        <div class="cert-card">
+          <div class="cert-title">🎓 Proceso de certificación</div>
+          <div class="cert-level">
+            <span class="cert-level-badge cl-intermedia">Intermedia</span>
+            <div class="cert-level-text">Coaching + Dashboard. Quiz ≥ 85% · Plan de coaching documentado para 2 reps · Deal review grabado</div>
+          </div>
+          <div class="cert-level">
+            <span class="cert-level-badge cl-avanzada">Avanzada</span>
+            <div class="cert-level-text">Forecast + Certificación equipo. Quiz ≥ 88% · Pipeline review en vivo · 80% equipo básico certificado</div>
+          </div>
+          <div class="cert-rules">
+            <div class="cert-rule">Recurrencia: recertificación avanzada trimestral</div>
+            <div class="cert-rule">Si no califica: sesión de alineación con Head of Sales</div>
+            <div class="cert-rule">Acceso a dashboard vivo como parte del proceso</div>
+            <div class="cert-rule">Owner de que su equipo complete rutas básicas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-note"><strong>Nota:</strong> La certificación tiene consecuencias reales: desbloquea niveles, modifica planes de coaching y conecta con desarrollo de carrera dentro de Wherex. No es un logro decorativo.</div>
+</div>
+
+<!-- ═══════════════════════════ SLIDE 5 ═══════════════════════════ -->
+<div class="slide" id="slide-4">
+  <div class="slide-header">
+    <div class="slide-eyebrow">05 · Impacto esperado</div>
+    <div class="slide-title">Qué cambia.<br>Cómo se mide.</div>
+    <div class="slide-headline">El éxito no se mide por cursos completados — sino por mejoras observables en ejecución comercial y en el desarrollo de cada persona.</div>
+  </div>
+  <div class="slide-body">
+    <!-- Before / After -->
+    <div class="impact-compare">
+      <div class="impact-col">
+        <div class="impact-col-header">
+          <span class="impact-col-badge icb-before">Hoy</span>
+          <span class="impact-col-title">Cómo operamos sin el programa</span>
+        </div>
+        <div class="impact-item"><div class="impact-item-dot dot-orange"></div>Discovery variable: cada rep pregunta diferente</div>
+        <div class="impact-item"><div class="impact-item-dot dot-orange"></div>Onboarding informal: semanas de incertidumbre</div>
+        <div class="impact-item"><div class="impact-item-dot dot-orange"></div>Forecast poco confiable: depende de feeling</div>
+        <div class="impact-item"><div class="impact-item-dot dot-orange"></div>Coaching reactivo: cuando ya hay un problema</div>
+        <div class="impact-item"><div class="impact-item-dot dot-orange"></div>IA = herramienta de algunos, no del equipo</div>
+        <div class="impact-item"><div class="impact-item-dot dot-orange"></div>Gaps visibles solo cuando el deal se pierde</div>
+        <div class="impact-item"><div class="impact-item-dot dot-orange"></div>Crecimiento depende del individuo talentoso</div>
+      </div>
+      <div class="impact-vs"><div class="vs-badge">VS</div></div>
+      <div class="impact-col">
+        <div class="impact-col-header">
+          <span class="impact-col-badge icb-after">Con el programa</span>
+          <span class="impact-col-title">Cómo operamos con el sistema</span>
+        </div>
+        <div class="impact-item"><div class="impact-item-dot dot-green"></div>Discovery estandarizado por metodología certificada</div>
+        <div class="impact-item"><div class="impact-item-dot dot-green"></div>Ramp-up estructurado: productividad más rápida</div>
+        <div class="impact-item"><div class="impact-item-dot dot-green"></div>Forecast basado en criterios de etapa, no intuición</div>
+        <div class="impact-item"><div class="impact-item-dot dot-green"></div>Coaching proactivo: basado en gaps del dashboard</div>
+        <div class="impact-item"><div class="impact-item-dot dot-green"></div>IA integrada: toda la operación la usa, no solo algunos</div>
+        <div class="impact-item"><div class="impact-item-dot dot-green"></div>Gaps detectados antes de que el deal se pierda</div>
+        <div class="impact-item"><div class="impact-item-dot dot-green"></div>Crecimiento sostenible por sistema, no por individuo</div>
+      </div>
+    </div>
+
+    <!-- Metrics tabs -->
+    <div class="metrics-block">
+      <div class="metrics-tabs-row">
+        <button class="metric-tab active" onclick="switchMetric('learning',this)">Aprendizaje</button>
+        <button class="metric-tab" onclick="switchMetric('capability',this)">Capacidad</button>
+        <button class="metric-tab" onclick="switchMetric('business',this)">Negocio</button>
+      </div>
+      <div class="metric-panel active" id="metric-learning">
+        <div class="metric-card"><div class="metric-label">Módulos</div><div class="metric-value">% completados</div><div class="metric-desc">Por persona y equipo</div></div>
+        <div class="metric-card"><div class="metric-label">Quizzes</div><div class="metric-value">Score promedio</div><div class="metric-desc">Aprobados vs intentos</div></div>
+        <div class="metric-card"><div class="metric-label">Roleplays</div><div class="metric-value">Realizados / mes</div><div class="metric-desc">Con feedback documentado</div></div>
+        <div class="metric-card"><div class="metric-label">Actividad</div><div class="metric-value">Sesiones / semana</div><div class="metric-desc">Uso real por rol</div></div>
+        <div class="metric-card"><div class="metric-label">Avance ruta</div><div class="metric-value">% completado</div><div class="metric-desc">Individual vs equipo</div></div>
+        <div class="metric-card"><div class="metric-label">Ramp-up</div><div class="metric-value">Días a productividad</div><div class="metric-desc">Benchmark por ingreso</div></div>
+      </div>
+      <div class="metric-panel" id="metric-capability">
+        <div class="metric-card"><div class="metric-label">Dominio</div><div class="metric-value">Score por habilidad</div><div class="metric-desc">Vs estándar del rol</div></div>
+        <div class="metric-card"><div class="metric-label">Gaps activos</div><div class="metric-value">Brechas abiertas</div><div class="metric-desc">Con plan de acción</div></div>
+        <div class="metric-card"><div class="metric-label">Certificados</div><div class="metric-value">% por nivel</div><div class="metric-desc">Básica / Intermedia / Avanzada</div></div>
+        <div class="metric-card"><div class="metric-label">Evolución</div><div class="metric-value">Delta vs baseline</div><div class="metric-desc">Mejora trimestral</div></div>
+        <div class="metric-card"><div class="metric-label">Fortalezas</div><div class="metric-value">Top 3 equipo</div><div class="metric-desc">Capacidades dominadas</div></div>
+        <div class="metric-card"><div class="metric-label">Coaching</div><div class="metric-value">Planes activos</div><div class="metric-desc">Por persona con brecha</div></div>
+      </div>
+      <div class="metric-panel" id="metric-business">
+        <div class="metric-card"><div class="metric-label">Discovery</div><div class="metric-value">Calidad reuniones</div><div class="metric-desc">Score por observación</div></div>
+        <div class="metric-card"><div class="metric-label">Conversión</div><div class="metric-value">% por etapa</div><div class="metric-desc">Vs período anterior</div></div>
+        <div class="metric-card"><div class="metric-label">Forecast</div><div class="metric-value">Accuracy %</div><div class="metric-desc">Commit vs close real</div></div>
+        <div class="metric-card"><div class="metric-label">Win Rate</div><div class="metric-value">% de cierre</div><div class="metric-desc">Por rol y por bloque</div></div>
+        <div class="metric-card"><div class="metric-label">Pipeline</div><div class="metric-value">Calidad score</div><div class="metric-desc">Hygiene + coverage</div></div>
+        <div class="metric-card"><div class="metric-label">GMV</div><div class="metric-value">Velocidad cierre</div><div class="metric-desc">Días de ciclo promedio</div></div>
+      </div>
+    </div>
+
+    <!-- Career callout -->
+    <div class="career-callout">
+      <div class="career-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div style="flex:1">
+        <div class="career-label">Lo que define el futuro de cada persona en Wherex</div>
+        <div class="career-grid">
+          <div class="career-item">La certificación no es un logro: es un estándar mínimo para crecer de rol</div>
+          <div class="career-item">Los gaps detectados son oportunidades de desarrollo, no penalizaciones</div>
+          <div class="career-item">Quien certifica avanzado accede a deals más grandes y a mentoring directo</div>
+          <div class="career-item">El programa define qué significa ser un rep excelente en Wherex</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-note"><strong>Nota:</strong> Sin conectar certificación con carrera, el programa pierde relevancia en 60 días. La pregunta que cada rep debe responder es: "¿Qué me abre certificarme?" — y la respuesta debe ser clara y real.</div>
+</div>
+
+<!-- ═══════════════════════════ SLIDE 6 ═══════════════════════════ -->
+<div class="slide" id="slide-5">
+  <div class="slide-header">
+    <div class="slide-eyebrow">06 · La plataforma</div>
+    <div class="slide-title">El sistema ya existe.<br>Solo hay que escalarlo.</div>
+    <div class="slide-headline">El Revenue Training Hub ya tiene una primera versión funcional. El contenido, la ruta y la certificación se materializan en Lovable.</div>
+  </div>
+  <div class="slide-body">
+    <div class="platform-grid">
+      <!-- LEFT: temario -->
+      <div class="platform-left">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500)">14 módulos del temario</div>
+        <div class="temario-grid">
+          <div class="temario-card">
+            <div class="temario-num">01–02</div>
+            <div class="temario-title">Wherex & Mercado</div>
+            <div class="temario-chips"><span class="temario-chip">ICP</span><span class="temario-chip">Buyer persona</span><span class="temario-chip">Procure LATAM</span></div>
+          </div>
+          <div class="temario-card">
+            <div class="temario-num">03–04</div>
+            <div class="temario-title">Metodología & Discovery</div>
+            <div class="temario-chips"><span class="temario-chip">CVARS</span><span class="temario-chip">MEDDICC</span><span class="temario-chip">SPIN</span></div>
+          </div>
+          <div class="temario-card">
+            <div class="temario-num">05–06</div>
+            <div class="temario-title">Demo & Habilidades</div>
+            <div class="temario-chips"><span class="temario-chip">Storyline</span><span class="temario-chip">Storytelling</span><span class="temario-chip">Negociación</span></div>
+          </div>
+          <div class="temario-card">
+            <div class="temario-num">07–08</div>
+            <div class="temario-title">Stakeholders & CRM</div>
+            <div class="temario-chips"><span class="temario-chip">Mapping</span><span class="temario-chip">Forecast</span><span class="temario-chip">Deal review</span></div>
+          </div>
+          <div class="temario-card">
+            <div class="temario-num">09–10</div>
+            <div class="temario-title">Producto Wherex</div>
+            <div class="temario-chips"><span class="temario-chip">Sourcing</span><span class="temario-chip">Pay</span><span class="temario-chip">Risk</span><span class="temario-chip">Agentes IA</span></div>
+          </div>
+          <div class="temario-card">
+            <div class="temario-num">11–12</div>
+            <div class="temario-title">Valor & ROI</div>
+            <div class="temario-chips"><span class="temario-chip">Kraljic</span><span class="temario-chip">Build vs buy</span><span class="temario-chip">ROI Tool</span></div>
+          </div>
+          <div class="temario-card">
+            <div class="temario-num">13</div>
+            <div class="temario-title">Customer Success</div>
+            <div class="temario-chips"><span class="temario-chip">QBR</span><span class="temario-chip">Expansión</span><span class="temario-chip">Adopción</span></div>
+          </div>
+          <div class="temario-card">
+            <div class="temario-num">14</div>
+            <div class="temario-title">IA Comercial</div>
+            <div class="temario-chips"><span class="temario-chip">Claude</span><span class="temario-chip">Research</span><span class="temario-chip">Prompts</span></div>
+          </div>
+        </div>
+        <div class="material-types">
+          <div class="mat-card"><span class="mat-icon">▶️</span><div class="mat-label">Videos</div><div class="mat-count">YouTube / interno</div></div>
+          <div class="mat-card"><span class="mat-icon">📖</span><div class="mat-label">Lecturas</div><div class="mat-count">Libros & artículos</div></div>
+          <div class="mat-card"><span class="mat-icon">🎭</span><div class="mat-label">Roleplays</div><div class="mat-count">Con rubrica live</div></div>
+          <div class="mat-card"><span class="mat-icon">📋</span><div class="mat-label">Quizzes</div><div class="mat-count">Score + feedback</div></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Lovable preview -->
+      <div class="platform-right">
+        <div class="lovable-frame">
+          <div class="lovable-frame-topbar">
+            <div class="topbar-dots">
+              <div class="topbar-dot td-red"></div>
+              <div class="topbar-dot td-yel"></div>
+              <div class="topbar-dot td-grn"></div>
+            </div>
+            <div class="topbar-url">
+              <span>wherex-sdr-quest.lovable.app</span>
+              <span style="opacity:.4">🔒</span>
+            </div>
+          </div>
+          <div class="lovable-screen">
+            <!-- Simulated screen of Lovable app -->
+            <div style="flex:1;background:linear-gradient(135deg,#0D1F3C 0%,#1A3560 40%,#0D1F3C 100%);padding:18px;display:flex;flex-direction:column;gap:12px;">
+              <!-- App header sim -->
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08)">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="width:28px;height:28px;background:var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px">W</div>
+                  <div>
+                    <div style="font-size:11px;font-weight:700;color:white">Wherex · Revenue Training Hub</div>
+                    <div style="font-size:9px;color:rgba(255,255,255,.4)">Sistema de ramp-up, entrenamiento y certificación</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <div style="background:rgba(255,255,255,.08);border-radius:5px;padding:3px 8px;font-size:9px;color:rgba(255,255,255,.5)">SDR Lab</div>
+                  <div style="background:rgba(255,255,255,.08);border-radius:5px;padding:3px 8px;font-size:9px;color:rgba(255,255,255,.5)">AE Lab</div>
+                  <div style="background:var(--green);border-radius:5px;padding:3px 8px;font-size:9px;color:white;font-weight:600">Manager View</div>
+                </div>
+              </div>
+              <!-- Stat row sim -->
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+                <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:8px 10px;text-align:center">
+                  <div style="font-size:16px;font-weight:800;color:var(--green)">87%</div>
+                  <div style="font-size:8.5px;color:rgba(255,255,255,.45);margin-top:1px">Completado</div>
+                </div>
+                <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:8px 10px;text-align:center">
+                  <div style="font-size:16px;font-weight:800;color:#F5A623">3/5</div>
+                  <div style="font-size:8.5px;color:rgba(255,255,255,.45);margin-top:1px">Certificados</div>
+                </div>
+                <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:8px 10px;text-align:center">
+                  <div style="font-size:16px;font-weight:800;color:white">92</div>
+                  <div style="font-size:8.5px;color:rgba(255,255,255,.45);margin-top:1px">Score prom</div>
+                </div>
+                <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:8px 10px;text-align:center">
+                  <div style="font-size:16px;font-weight:800;color:#3B82F6">2</div>
+                  <div style="font-size:8.5px;color:rgba(255,255,255,.45);margin-top:1px">Gaps activos</div>
+                </div>
+              </div>
+              <!-- Modules sim -->
+              <div style="display:flex;flex-direction:column;gap:5px;flex:1">
+                <div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:2px">Ruta SDR — Módulos activos</div>
+                <div style="background:rgba(255,255,255,.05);border-radius:7px;padding:7px 10px;display:flex;align-items:center;gap:8px">
+                  <div style="width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+                  <div style="font-size:10px;color:rgba(255,255,255,.7);flex:1">ICP & Buyer Persona</div>
+                  <div style="font-size:9px;color:var(--green);font-weight:600">✓ Aprobado</div>
+                </div>
+                <div style="background:rgba(255,255,255,.05);border-radius:7px;padding:7px 10px;display:flex;align-items:center;gap:8px">
+                  <div style="width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+                  <div style="font-size:10px;color:rgba(255,255,255,.7);flex:1">Metodología CVARS</div>
+                  <div style="font-size:9px;color:var(--green);font-weight:600">✓ 94 pts</div>
+                </div>
+                <div style="background:rgba(23,178,106,0.1);border:1px solid rgba(23,178,106,0.25);border-radius:7px;padding:7px 10px;display:flex;align-items:center;gap:8px">
+                  <div style="width:5px;height:5px;border-radius:50%;background:#F5A623;flex-shrink:0"></div>
+                  <div style="font-size:10px;color:white;flex:1">Discovery Consultivo</div>
+                  <div style="font-size:9px;color:#F5A623;font-weight:600">En curso</div>
+                </div>
+                <div style="background:rgba(255,255,255,.03);border-radius:7px;padding:7px 10px;display:flex;align-items:center;gap:8px;opacity:.5">
+                  <div style="width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.2);flex-shrink:0"></div>
+                  <div style="font-size:10px;color:rgba(255,255,255,.4);flex:1">Stakeholder Mapping</div>
+                  <div style="font-size:9px;color:rgba(255,255,255,.3)">🔒 Bloqueado</div>
+                </div>
+              </div>
+              <!-- Bottom bar -->
+              <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:10px;display:flex;align-items:center;justify-content:space-between">
+                <div style="font-size:9px;color:rgba(255,255,255,.3)">De entrenamiento aislado a sistema operativo de performance comercial</div>
+                <a href="https://wherex-sdr-quest.lovable.app/" target="_blank" style="background:var(--green);color:white;font-size:9px;font-weight:700;padding:4px 10px;border-radius:5px;text-decoration:none;letter-spacing:.04em">ABRIR HUB ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-callout">
+          <div class="dc-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+          <div>
+            <div class="dc-label">El siguiente paso</div>
+            <div class="dc-text">La plataforma ya existe. El temario ya está definido. Lo que se necesita ahora es decisión, ownership y arrancar. El sistema puede estar operativo esta semana.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="speaker-note"><strong>Nota:</strong> Lovable no es el objetivo — es la capa visible. El objetivo es que el equipo comercial de Wherex tenga un estándar de excelencia medible, un camino de crecimiento claro y los recursos para ejecutarlo.</div>
+</div>
+
+</div><!-- /slides-wrapper -->
+
+<footer>
+  <button class="nav-btn" id="btn-prev" onclick="prevSlide()" disabled>← Anterior</button>
+  <div class="progress-dots" id="dots"></div>
+  <button class="nav-btn primary" id="btn-next" onclick="nextSlide()">Siguiente →</button>
+</footer>
+</div>
+
+<script>
+let current=0;const total=6;
+const dotsEl=document.getElementById('dots');
+for(let i=0;i<total;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dotsEl.appendChild(d)}
+function goTo(n){
+  document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('active',i===n));
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===n));
+  document.getElementById('slide-num').textContent=n+1;
+  document.getElementById('btn-prev').disabled=n===0;
+  document.getElementById('btn-next').disabled=n===total-1;
+  document.getElementById('btn-next').textContent=n===total-1?'✓ Fin':'Siguiente →';
+  const sl=document.getElementById('slide-'+n);if(sl)sl.scrollTop=0;
+  current=n;
+}
+function nextSlide(){if(current<total-1)goTo(current+1)}
+function prevSlide(){if(current>0)goTo(current-1)}
+function switchRole(roleId,btn){
+  document.querySelectorAll('.role-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.role-panel').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('role-'+roleId).classList.add('active');
+}
+function switchMetric(metricId,btn){
+  document.querySelectorAll('.metric-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.metric-panel').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('metric-'+metricId).classList.add('active');
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')nextSlide();
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')prevSlide();
+});
+</script>
+</body>
+</html>
